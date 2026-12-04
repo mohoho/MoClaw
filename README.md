@@ -75,7 +75,7 @@ args = ["D:/path/to/moclaw/src/cli.js", "mcp", "--client", "custom"]
 ```powershell
 npm test                    # 无需 Chrome 的协议与安全边界测试
 npm run test:live            # 需要已连接的 Chrome 插件，在本地靶场执行真实页面回归
-npm run build:icons          # 从代码生成图标，无需外部素材
+npm run build:icons          # 从 media/claw-chrome-concept.png 生成图标和页面头像
 npm run build:extension      # dist/moclaw-1.3.1.zip
 npm run bridge              # 前台启动桥，便于调试
 node src/cli.js audit -n 30  # 查看最近操作

@@ -1,4 +1,4 @@
-// Code-drawn MoClaw browser/cursor mark; no remote assets or build dependencies.
+// Build icons from the approved crab-claw artwork; no external dependencies.
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -18,34 +18,74 @@ function chunk(type, data) {
   size.writeUInt32BE(data.length); crc.writeUInt32BE(crc32(body));
   return Buffer.concat([size, body, crc]);
 }
-function polygon(x, y, points) {
-  let inside = false;
-  for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
-    const [xi, yi] = points[i], [xj, yj] = points[j];
-    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+// The checked-in master is a non-interlaced 8-bit RGBA PNG.
+const source = fs.readFileSync(`${root}/media/claw-chrome-concept.png`);
+if (source.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a'
+    || source[24] !== 8 || source[25] !== 6 || source[28] !== 0) {
+  throw new Error('Icon master must be a non-interlaced 8-bit RGBA PNG.');
+}
+const width = source.readUInt32BE(16), height = source.readUInt32BE(20);
+const compressed = [];
+for (let pos = 8; pos < source.length;) {
+  const length = source.readUInt32BE(pos);
+  if (source.toString('ascii', pos + 4, pos + 8) === 'IDAT') {
+    compressed.push(source.subarray(pos + 8, pos + 8 + length));
   }
-  return inside;
+  pos += length + 12;
 }
-function pixel(x, y) {
-  const dx = Math.max(Math.abs(x - 64) - 36, 0), dy = Math.max(Math.abs(y - 64) - 36, 0);
-  if (dx * dx + dy * dy > 24 * 24) return [0, 0, 0, 0];
-  let rgb = [35, 79 + Math.round(y / 5), 225];
-  if (x > 24 && x < 104 && y > 30 && y < 93) rgb = [235, 243, 255];
-  if (x > 24 && x < 104 && y > 30 && y < 46) rgb = [167, 196, 255];
-  for (const cx of [33, 41, 49]) if ((x - cx) ** 2 + (y - 38) ** 2 < 5) rgb = [35, 79, 225];
-  if (polygon(x, y, [[58, 54], [58, 103], [70, 91], [80, 110], [91, 104], [80, 85], [99, 84]])) rgb = [21, 40, 88];
-  if (polygon(x, y, [[63, 64], [63, 91], [71, 83], [82, 103], [84, 102], [73, 81], [86, 80]])) rgb = [255, 255, 255];
-  return [...rgb, 255];
+const scanlines = zlib.inflateSync(Buffer.concat(compressed));
+const stride = width * 4;
+if (scanlines.length !== (stride + 1) * height) throw new Error('Invalid PNG scanlines.');
+const pixels = Buffer.alloc(stride * height);
+function paeth(a, b, c) {
+  const p = a + b - c, da = Math.abs(p - a), db = Math.abs(p - b), dc = Math.abs(p - c);
+  return da <= db && da <= dc ? a : db <= dc ? b : c;
 }
+for (let y = 0; y < height; y++) {
+  const filter = scanlines[y * (stride + 1)];
+  if (filter > 4) throw new Error('Unknown PNG filter.');
+  for (let x = 0; x < stride; x++) {
+    const index = y * stride + x;
+    const left = x >= 4 ? pixels[index - 4] : 0;
+    const up = y ? pixels[index - stride] : 0;
+    const upperLeft = y && x >= 4 ? pixels[index - stride - 4] : 0;
+    const prediction = [0, left, up, Math.floor((left + up) / 2), paeth(left, up, upperLeft)][filter];
+    pixels[index] = (scanlines[y * (stride + 1) + x + 1] + prediction) & 255;
+  }
+}
+// Trim unused transparency, then fit the complete claw into a padded square.
+let minX = width, minY = height, maxX = -1, maxY = -1;
+for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+  if (pixels[(y * width + x) * 4 + 3] < 16) continue;
+  minX = Math.min(minX, x); minY = Math.min(minY, y);
+  maxX = Math.max(maxX, x); maxY = Math.max(maxY, y);
+}
+if (maxX < 0) throw new Error('Icon master is empty.');
+const edge = Math.max(maxX - minX + 1, maxY - minY + 1) / 0.9;
+const originX = (minX + maxX + 1 - edge) / 2;
+const originY = (minY + maxY + 1 - edge) / 2;
 function png(size) {
   const raw = Buffer.alloc((size * 4 + 1) * size);
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    const sum = [0, 0, 0, 0];
-    for (let sy = 0; sy < 4; sy++) for (let sx = 0; sx < 4; sx++) {
-      const p = pixel((x + (sx + .5) / 4) * 128 / size, (y + (sy + .5) / 4) * 128 / size);
-      for (let k = 0; k < 4; k++) sum[k] += p[k];
+    const x0 = originX + x * edge / size, x1 = originX + (x + 1) * edge / size;
+    const y0 = originY + y * edge / size, y1 = originY + (y + 1) * edge / size;
+    const sums = [0, 0, 0];
+    let alpha = 0;
+    // Area resampling with premultiplied alpha keeps small icons readable
+    // without dark fringes around transparent edges.
+    for (let sy = Math.max(0, Math.floor(y0)); sy < Math.min(height, Math.ceil(y1)); sy++) {
+      for (let sx = Math.max(0, Math.floor(x0)); sx < Math.min(width, Math.ceil(x1)); sx++) {
+        const weight = (Math.min(sx + 1, x1) - Math.max(sx, x0))
+          * (Math.min(sy + 1, y1) - Math.max(sy, y0));
+        const index = (sy * width + sx) * 4;
+        const a = pixels[index + 3] * weight;
+        alpha += a;
+        for (let k = 0; k < 3; k++) sums[k] += pixels[index + k] * a;
+      }
     }
-    for (let k = 0; k < 4; k++) raw[y * (size * 4 + 1) + 1 + x * 4 + k] = Math.round(sum[k] / 16);
+    const out = y * (size * 4 + 1) + 1 + x * 4;
+    for (let k = 0; k < 3; k++) raw[out + k] = alpha ? Math.round(sums[k] / alpha) : 0;
+    raw[out + 3] = Math.round(alpha / ((x1 - x0) * (y1 - y0)));
   }
   const header = Buffer.alloc(13);
   header.writeUInt32BE(size); header.writeUInt32BE(size, 4); header[8] = 8; header[9] = 6;
