@@ -1,0 +1,75 @@
+extension/net-hook.js
+  s_032e56e81c3d44::t_4b3e34bdcd3b78 6,8-9,15-16
+extension/manifest.json
+  s_032e56e81c3d44::t_aea0c2d7d96434 3,13,38
+README.md
+  s_032e56e81c3d44::t_aea0c2d7d96434 1,19,27,32,43,45,56,70,79
+  s_032e56e81c3d44::t_4b3e34bdcd3b78 65
+src/mcp-server.js
+  s_032e56e81c3d44::t_aea0c2d7d96434 480,544,558,779,789
+test/install.test.js
+  s_032e56e81c3d44::t_4b3e34bdcd3b78 19
+  s_032e56e81c3d44::t_aea0c2d7d96434 9,16-18
+extension/mark.js
+  s_032e56e81c3d44::t_aea0c2d7d96434 350,578
+extension/background.js
+  s_032e56e81c3d44::t_aea0c2d7d96434 135-136,751,2197,2643
+  s_032e56e81c3d44::t_4b3e34bdcd3b78 2286,2301
+extension/compat.js
+  s_032e56e81c3d44::t_aea0c2d7d96434 36-37
+package-lock.json
+  s_032e56e81c3d44::t_40ac04ca2ca4dc 2,8,16
+src/lib/paths.js
+  s_032e56e81c3d44::t_4b3e34bdcd3b78 7,64
+  s_032e56e81c3d44::t_aea0c2d7d96434 60
+src/cli.js
+  s_032e56e81c3d44::t_aea0c2d7d96434 2,37-38,126,128-135,144,147,196,206,219,227,239,349
+src/guide.html
+  s_032e56e81c3d44::t_aea0c2d7d96434 5,13-16
+extension/panel.js
+  s_032e56e81c3d44::t_aea0c2d7d96434 119,184
+extension/offscreen.html
+  s_032e56e81c3d44::t_aea0c2d7d96434 3
+src/lib/learnings.js
+  s_032e56e81c3d44::t_aea0c2d7d96434 195
+  s_032e56e81c3d44::t_4b3e34bdcd3b78 3
+scripts/pack-extension.mjs
+  s_032e56e81c3d44::t_aea0c2d7d96434 10-11,18-19,29
+package.json
+  s_032e56e81c3d44::t_aea0c2d7d96434 2,4,7
+scripts/create-icons.mjs
+  s_032e56e81c3d44::t_aea0c2d7d96434 1,57
+extension/panel.html
+  s_032e56e81c3d44::t_aea0c2d7d96434 5,81
+extension/cdp.js
+  s_032e56e81c3d44::t_aea0c2d7d96434 76
+PRIVACY.md
+  s_032e56e81c3d44::t_aea0c2d7d96434 1,5
+  s_032e56e81c3d44::t_4b3e34bdcd3b78 16-19,32
+src/install.js
+  s_032e56e81c3d44::t_aea0c2d7d96434 130,149,211,238,248-249,279
+  s_032e56e81c3d44::t_4b3e34bdcd3b78 220,223
+extension/welcome.html
+  s_032e56e81c3d44::t_aea0c2d7d96434 5,52,76,82-83,87
+src/lib/rpc.js
+  s_032e56e81c3d44::t_aea0c2d7d96434 82
+src/bridge.js
+  s_032e56e81c3d44::t_4b3e34bdcd3b78 133
+  s_032e56e81c3d44::t_aea0c2d7d96434 86,129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "0c5971b78242cec1edf25a47bae061fdad2876db",
+  "prompts": {},
+  "sessions": {
+    "s_032e56e81c3d44": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24018-1fe1-7b31-8788-d3661c8abcad",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "qmruan <qmruan@trip.com>"
+    }
+  }
+}
