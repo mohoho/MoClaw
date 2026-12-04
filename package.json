@@ -1,10 +1,10 @@
 {
-  "name": "ichrome-local",
+  "name": "moclaw-local",
   "version": "1.3.1",
-  "description": "iChrome — 基于 huashu-chrome 的本地 AI 浏览器控制插件",
+  "description": "MoClaw — 基于 huashu-chrome 的本地 AI 浏览器控制插件",
   "type": "module",
   "bin": {
-    "ichrome": "src/cli.js"
+    "moclaw": "src/cli.js"
   },
   "files": [
     "src",
@@ -43,9 +43,5 @@
   ],
   "license": "MIT",
   "author": "花叔 (alchaincyf)",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mohoho/ichrome.git"
-  },
   "private": true
 }

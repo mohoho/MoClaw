@@ -83,7 +83,7 @@ export function startBridge({ port = DEFAULT_PORT, token = newToken(), writeInfo
   // 话术和 doctor、mcp-server 的 hint 保持一致：首选动作是扩展弹窗里的「重连」，
   // 不是去 chrome://extensions——插件从来没消失过，去那儿只会把人引向「重装」。
   const NO_EXT_MSG = '扩展没连上桥。桥已经替你等过一轮'
-    + `（最多 ${WAIT_MAX / 1000}s），它还没回来。让用户点一下浏览器工具栏的 ichrome 图标 → 「重连」`
+    + `（最多 ${WAIT_MAX / 1000}s），它还没回来。让用户点一下浏览器工具栏的 moclaw 图标 → 「重连」`
     + '（插件没消失，只是这条连接断了）；Chrome 没开就先开；改过扩展代码才需要去 chrome://extensions 重载。';
 
   let lastActivity = Date.now();
@@ -126,11 +126,11 @@ export function startBridge({ port = DEFAULT_PORT, token = newToken(), writeInfo
         const id = origin.slice('chrome-extension://'.length);
         const trusted = extensionIds === '*' || (extensionIds ? new Set(extensionIds) : trustedExtensionIds()).has(id);
         if (trusted) return done(true);
-        // 别的扩展冒充 ichrome。被拒的扩展会按退避一直重连，日志每个 id 只说一次
+        // 别的扩展冒充 moclaw。被拒的扩展会按退避一直重连，日志每个 id 只说一次
         audit({ ev: 'reject_origin', origin });
         if (!rejectedExt.has(id)) {
           rejectedExt.add(id);
-          log(`拒绝了未认可的扩展 ${id}。自己的 fork 或本地构建，把 id 加进 ~/.ichrome/trusted-extensions.json 的 ids 数组`);
+          log(`拒绝了未认可的扩展 ${id}。自己的 fork 或本地构建，把 id 加进 ~/.moclaw/trusted-extensions.json 的 ids 数组`);
         }
         return done(false, 403, 'untrusted extension');
       }

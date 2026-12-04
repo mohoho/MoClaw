@@ -1,4 +1,4 @@
-# iChrome
+# MoClaw
 
 你的本地 AI 浏览器控制插件。基于 [huashu-chrome](https://github.com/alchaincyf/huashu-chrome) v1.3.1（MIT）定制，保留原作者版权与站点经验。
 
@@ -16,7 +16,7 @@ npm run setup:preview
 npm run setup
 ```
 
-`setup:preview` 只展示配置计划。`setup` 会检测本机 AI 客户端，备份现有配置，再添加名为 `ichrome` 的 MCP 服务，启动命令指向这份本地源码。原有服务保留。完成后会打开安装指南。
+`setup:preview` 只展示配置计划。`setup` 会检测本机 AI 客户端，备份现有配置，再添加名为 `moclaw` 的 MCP 服务，启动命令指向这份本地源码。原有服务保留。完成后会打开安装指南。
 
 接着安装浏览器插件：
 
@@ -24,12 +24,12 @@ npm run setup
 2. 打开右上角「开发者模式」。
 3. 点击「加载已解压的扩展程序」。
 4. 选择本项目的 `extension` 目录。
-5. 将 **iChrome** 固定到工具栏，点击图标打开侧边栏。
+5. 将 **MoClaw** 固定到工具栏，点击图标打开侧边栏。
 6. 重启 AI 客户端，然后在项目目录运行 `npm run doctor`，确认「Chrome 扩展在线」。
 
 对 AI 说：
 
-> 用 ichrome 打开 example.com，读取页面标题。
+> 用 moclaw 打开 example.com，读取页面标题。
 
 插件本身不包含模型或聊天引擎；指令从你的 AI 客户端发起。本地桥在首次调用或 doctor 检查时自动启动。
 
@@ -40,9 +40,9 @@ npm run setup
 ```json
 {
   "mcpServers": {
-    "ichrome": {
+    "moclaw": {
       "command": "node",
-      "args": ["D:/path/to/ichrome/src/cli.js", "mcp", "--client", "custom"]
+      "args": ["D:/path/to/moclaw/src/cli.js", "mcp", "--client", "custom"]
     }
   }
 }
@@ -51,9 +51,9 @@ npm run setup
 支持 TOML 的客户端可添加：
 
 ```toml
-[mcp_servers.ichrome]
+[mcp_servers.moclaw]
 command = "node"
-args = ["D:/path/to/ichrome/src/cli.js", "mcp", "--client", "custom"]
+args = ["D:/path/to/moclaw/src/cli.js", "mcp", "--client", "custom"]
 ```
 
 若客户端找不到 `node`，将 `command` 替换成 Node.js 可执行文件的绝对路径。移动项目目录后，需要更新 MCP 启动路径。
@@ -62,10 +62,11 @@ args = ["D:/path/to/ichrome/src/cli.js", "mcp", "--client", "custom"]
 
 - 独立名称、浏览器/指针图标、侧边栏、通知与标签组。
 - 独立扩展公钥及 ID，不覆盖原版；默认只信任本版本扩展和显式配置的额外扩展。
-- 配置、审计与本机经验保存在 `~/.ichrome/`。
+- 配置、审计与本机经验保存在 `~/.moclaw/`。
 - 桥默认使用端口 18999；扩展会探测 18999–19003，不与原版的默认端口冲突。
 - 安装器使用本地源码，欢迎页和升级提示不再指向上游 npm 包或商店。
 - Windows/macOS/Linux 打包入口，保留固定扩展公钥及 MIT 声明。
+
 
 现有内部消息格式与 `HUASHU_CHROME_*` 环境变量名保留，以兼容上游实现。原版的本机经验不会自动迁移。
 
@@ -75,7 +76,7 @@ args = ["D:/path/to/ichrome/src/cli.js", "mcp", "--client", "custom"]
 npm test                    # 无需 Chrome 的协议与安全边界测试
 npm run test:live            # 需要已连接的 Chrome 插件，在本地靶场执行真实页面回归
 npm run build:icons          # 从代码生成图标，无需外部素材
-npm run build:extension      # dist/ichrome-1.3.1.zip
+npm run build:extension      # dist/moclaw-1.3.1.zip
 npm run bridge              # 前台启动桥，便于调试
 node src/cli.js audit -n 30  # 查看最近操作
 ```

@@ -1,8 +1,8 @@
-# iChrome 隐私与数据说明
+# MoClaw 隐私与数据说明
 
 更新日期：2026-11-18
 
-iChrome 基于 huashu-chrome（MIT）在本机运行，由 Chrome 扩展、Node.js MCP 服务和本地桥组成。
+MoClaw 基于 huashu-chrome（MIT）在本机运行，由 Chrome 扩展、Node.js MCP 服务和本地桥组成。
 
 ## 数据流向
 
@@ -13,10 +13,10 @@ iChrome 基于 huashu-chrome（MIT）在本机运行，由 Chrome 扩展、Node.
 
 ## 本机存储
 
-- `~/.ichrome/bridge.json`：桥进程、端口和握手 token。
-- `~/.ichrome/bridge.log`：运行日志。
-- `~/.ichrome/audit.jsonl`：操作审计，输入按现有规则脱敏。
-- `~/.ichrome/learnings/`：本机站点经验及可复用流程。
+- `~/.moclaw/bridge.json`：桥进程、端口和握手 token。
+- `~/.moclaw/bridge.log`：运行日志。
+- `~/.moclaw/audit.jsonl`：操作审计，输入按现有规则脱敏。
+- `~/.moclaw/learnings/`：本机站点经验及可复用流程。
 - 扩展本地存储：设置、连接状态及站点偏好；会话存储：受控标签页和操作状态。
 
 脱敏采用启发式规则，无法保证识别所有敏感信息。保存的站点经验也可能包含任务信息；分享前请检查内容。
@@ -29,6 +29,6 @@ iChrome 基于 huashu-chrome（MIT）在本机运行，由 Chrome 扩展、Node.
 
 ## 移除
 
-在 Chrome 删除扩展可清除其扩展存储。先停止本地桥进程，再按需删除 `~/.ichrome/`，并从 AI 客户端配置中移除 `ichrome` MCP 条目。已经传给客户端或模型服务的内容不受本机删除操作控制。
+在 Chrome 删除扩展可清除其扩展存储。先停止本地桥进程，再按需删除 `~/.moclaw/`，并从 AI 客户端配置中移除 `moclaw` MCP 条目。已经传给客户端或模型服务的内容不受本机删除操作控制。
 
 上游来源：https://github.com/alchaincyf/huashu-chrome 。原作者版权和 MIT 许可见随附 LICENSE。本定制版未上架应用商店。

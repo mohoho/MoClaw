@@ -79,7 +79,7 @@ export class BridgeClient {
       if (!spawned) spawned = tryStartBridge();
       await sleep(250);
     }
-    throw new Error('连不上 ichrome 桥。跑 `ichrome doctor` 看看哪儿卡住了');
+    throw new Error('连不上 moclaw 桥。跑 `moclaw doctor` 看看哪儿卡住了');
   }
 
   #open(info) {

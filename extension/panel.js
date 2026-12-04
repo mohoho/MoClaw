@@ -116,7 +116,7 @@ async function renderSessions() {
   box.textContent = '';
   const rows = r?.sessions || [];
   if (!rows.length) {
-    box.appendChild(el('div', 'empty', '还没有 agent 在线。在 Claude Code、Codex 这类工具里让它用 iChrome 做件事，这里就会出现。'));
+    box.appendChild(el('div', 'empty', '还没有 agent 在线。在 Claude Code、Codex 这类工具里让它用 MoClaw 做件事，这里就会出现。'));
     return rows;
   }
   for (const s of rows) {
@@ -181,7 +181,7 @@ async function renderConn(sessionCount) {
 
   box.appendChild(sessionCount
     ? light('ok', `${sessionCount} 个 agent 在线`, '每个 agent 用自己的颜色，页面描边和标签组同色')
-    : light('', '暂无 agent 在线', '在你的 agent 里说一句「用 iChrome 打开……」就会出现在这里'));
+    : light('', '暂无 agent 在线', '在你的 agent 里说一句「用 MoClaw 打开……」就会出现在这里'));
 
   $('pilldot').className = `dot ${pill[0]}`;
   $('pilltxt').textContent = pill[1];

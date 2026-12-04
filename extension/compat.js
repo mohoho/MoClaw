@@ -33,8 +33,8 @@ export function compat({ ext, cli, extProtocol = PROTOCOL, cliProtocol = PROTOCO
   return c < 0 ? 'ext-old' : 'cli-old';
 }
 
-export const UPDATE_EXT = '更新本地项目后，打开 chrome://extensions，找到 iChrome 并点「重新加载」。';
-export const UPDATE_CLI = '在 iChrome 项目目录运行 npm ci 和 npm run setup，然后重启你的 agent。';
+export const UPDATE_EXT = '更新本地项目后，打开 chrome://extensions，找到 MoClaw 并点「重新加载」。';
+export const UPDATE_CLI = '在 MoClaw 项目目录运行 npm ci 和 npm run setup，然后重启你的 agent。';
 
 // 给人看的一句话。same / patch 返回空串——没事就别说话。
 export function compatNote(level, { ext, cli }) {

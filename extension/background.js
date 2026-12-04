@@ -132,8 +132,8 @@ function noteBridgeVersion(v) {
   const level = compat({ ext: mine, cli: v });
   bridgeMismatch = (level === 'same' || level === 'patch') ? '' : v;
   chrome.action.setTitle({ title: bridgeMismatch
-    ? `iChrome：${compatNote(level, { ext: mine, cli: v })}`
-    : 'iChrome' });
+    ? `MoClaw：${compatNote(level, { ext: mine, cli: v })}`
+    : 'MoClaw' });
   setBadge(true);
 }
 
@@ -748,7 +748,7 @@ const groupKey = (sid) => `agentGroup:${sid}`;
 // 组名是品牌字不是彩色圆点 emoji（花叔定的：色块图标丑）。它同时是「这个组
 // 是我们建的」的指纹。旧版组名用过身份 emoji，验指纹时兼容一阵子——
 // 不兼容的话，升级前建的组会因为指纹对不上而永远摘不掉。
-const GROUP_TITLE = 'iChrome';
+const GROUP_TITLE = 'MoClaw';
 const groupTitleOk = (title, sid) => title === GROUP_TITLE || title === identityOf(sid).emoji;
 
 async function syncGroup(tabId, owners) {
@@ -2194,7 +2194,7 @@ const HANDLERS = {
   // 这条路由浏览器原生下载，不进内存、不进 context，还自带断点和大文件支持。
   // saveAs:false 是关键：不弹系统保存对话框（那是扩展够不着的东西）。
   async download(p) {
-    const filename = p.filename || `iChrome/${Date.now()}-${(p.url.split('/').pop() || 'file').split('?')[0].slice(0, 60)}`;
+    const filename = p.filename || `MoClaw/${Date.now()}-${(p.url.split('/').pop() || 'file').split('?')[0].slice(0, 60)}`;
     const dlId = await chrome.downloads.download({ url: p.url, filename, conflictAction: 'uniquify', saveAs: false });
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
@@ -2283,7 +2283,7 @@ const HANDLERS = {
     try {
       const [probe] = await chrome.scripting.executeScript({
         target: { tabId: id }, world: 'MAIN',
-        func: () => (window.__ichromeNet || []).length,
+        func: () => (window.__moclawNet || []).length,
       });
       hasData = (probe?.result || 0) > 0;
     } catch { /* 注入不了就当没有 */ }
@@ -2298,7 +2298,7 @@ const HANDLERS = {
       target: { tabId: id },
       world: 'MAIN',
       func: (match, want, maxBody, index) => {
-        const all = window.__ichromeNet || [];
+        const all = window.__moclawNet || [];
         const hit = match ? all.filter((r) => (r.url || '').includes(match)) : all;
         if (want) {
           // 翻页时同一个接口会被调多次，URL 只差一个 cursor——光取最后一条会漏掉前面几批。
@@ -2640,7 +2640,7 @@ const HANDLERS = {
     chrome.notifications?.create(`hc-ask-${Date.now()}`, {
       type: 'basic',
       iconUrl: 'icons/icon128.png',
-      title: p.title || 'iChrome 需要你搭把手',
+      title: p.title || 'MoClaw 需要你搭把手',
       message: String(p.prompt || '').slice(0, 180),
       priority: 2,
     }, () => void chrome.runtime.lastError);

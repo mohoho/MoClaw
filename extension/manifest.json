@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "iChrome",
+  "name": "MoClaw",
   "version": "1.3.1",
   "description": "你的 AI 浏览器控制助手：复用 Chrome 登录状态，读取网页、填写表单、执行自动化任务。",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw4aP1a4OrOA6JBSvskkOXA4nu63i48H3gPLmKrhEFwlG2nKFY1bCQ6AfkzrWQVaDxO+0rUFs9ulLqeQrno0KW4sV2TlL23E090tFdfESU8jyg3IyzENb/XY7A9KjAbvgMqbveslF2nnvi9eqt5kf/nMXmGPSrurTHvC1jkmKqIqgRiO1+ydXYKdZJsgwFl05+LGfJR8TvRgGts9vlYPkdO7APE5PP6uodebC9n53JJW29HJMzm0bDA4bWMDWKVzu3ExCJGPPq0EHLyS6RHMNfRlDA4PDU7O1UXIuhrFn+MnZ6+uss1spDAOoJIn8h6fSXnLI++BA7NRrJsAgUhP3kwIDAQAB",
@@ -10,7 +10,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "iChrome · AI 浏览器控制"
+    "default_title": "MoClaw · AI 浏览器控制"
   },
   "permissions": [
     "tabs",
@@ -35,5 +35,5 @@
   "side_panel": {
     "default_path": "panel.html"
   },
-  "short_name": "iChrome"
+  "short_name": "MoClaw"
 }

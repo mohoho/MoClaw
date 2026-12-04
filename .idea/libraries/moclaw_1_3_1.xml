@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="moclaw-1.3.1">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/dist/moclaw-1.3.1.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -127,7 +127,7 @@ function launcher(client) {
 // 「绝不静默改配置」靠的是先备份再写、每一处都打印出来，不是靠让人跑两遍。
 // 想只看不写，用 --dry-run。
 export async function install({ yes = true, only = null } = {}) {
-  console.log('\nichrome 安装\n');
+  console.log('\nmoclaw 安装\n');
 
   const all = knownAgents().filter((a) => a.file);
   const discovered = discover(new Set(all.map((a) => a.file)));
@@ -146,7 +146,7 @@ export async function install({ yes = true, only = null } = {}) {
     console.log('  已知的会自动配置：' + SPEC.agents.map((a) => a.name).join('、'));
     console.log('  没列出来的 agent 也会被自动发现，只要它把 MCP 配置写在 ~/.<名字>/ 下。\n');
     console.log('  都不匹配的话，把下面这段填进它的 MCP 配置：\n');
-    console.log('    ' + JSON.stringify({ mcpServers: { 'ichrome': launcher('custom') } }, null, 2).split('\n').join('\n    '));
+    console.log('    ' + JSON.stringify({ mcpServers: { 'moclaw': launcher('custom') } }, null, 2).split('\n').join('\n    '));
     console.log('');
     printExtensionStep();
     if (!yes) return;
@@ -208,7 +208,7 @@ export async function install({ yes = true, only = null } = {}) {
 function printExtensionStep() {
   console.log('\n还差一步：装 Chrome 扩展');
   console.log(`  打开 chrome://extensions → 开发者模式 → 加载已解压的扩展程序，选择 ${path.join(ROOT, 'extension')}`);
-  console.log('  iChrome 是本地定制版，尚未上架 Chrome 应用商店。');
+  console.log('  MoClaw 是本地定制版，尚未上架 Chrome 应用商店。');
 }
 
 // ---------- 配置读写 ----------
@@ -217,10 +217,10 @@ export function alreadyConfigured(t) {
   try {
     const raw = fs.readFileSync(t.file, 'utf8');
     if (t.kind === 'toml') {
-      return /^\s*\[\s*mcp_servers\s*\.\s*(?:ichrome|"ichrome"|'ichrome')\s*\]\s*(?:#.*)?$/m.test(raw);
+      return /^\s*\[\s*mcp_servers\s*\.\s*(?:moclaw|"moclaw"|'moclaw')\s*\]\s*(?:#.*)?$/m.test(raw);
     }
     const cfg = JSON.parse(raw);
-    return Object.hasOwn(cfg.mcpServers || {}, 'ichrome');
+    return Object.hasOwn(cfg.mcpServers || {}, 'moclaw');
   } catch {
     return false;
   }
@@ -235,7 +235,7 @@ function writeJson(t) {
     throw new Error(`这个文件不是合法 JSON（${e.message}），不敢动它`);
   }
   cfg.mcpServers = cfg.mcpServers || {};
-  cfg.mcpServers['ichrome'] = launcher(t.client);
+  cfg.mcpServers['moclaw'] = launcher(t.client);
   fs.writeFileSync(t.file, JSON.stringify(cfg, null, 2) + '\n');
 }
 
@@ -245,8 +245,8 @@ function writeToml(t) {
   const l = launcher(t.client);
   const block = [
     '',
-    '# --- ichrome (由 ichrome install 添加) ---',
-    '[mcp_servers.ichrome]',
+    '# --- moclaw (由 moclaw install 添加) ---',
+    '[mcp_servers.moclaw]',
     `command = ${JSON.stringify(l.command)}`,
     `args = [${l.args.map((a) => JSON.stringify(a)).join(', ')}]`,
     '',
@@ -276,7 +276,7 @@ export function extensionId() {
 // 手动加载那步让用户回终端跑 `extension --reveal`，文件夹自己在访达里选中。
 
 function writeGuide(rows = []) {
-  const dir = path.join(os.tmpdir(), 'ichrome');
+  const dir = path.join(os.tmpdir(), 'moclaw');
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, 'install.html');
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');

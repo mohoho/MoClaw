@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iChrome · 本地安装指南</title>
+<title>MoClaw · 本地安装指南</title>
 <style>
 :root{color-scheme:light dark;--bg:#f5f7fc;--card:#fff;--ink:#162344;--muted:#65728c;--line:#dce3ef;--blue:#235be5}
 @media(prefers-color-scheme:dark){:root{--bg:#101725;--card:#192235;--ink:#edf3ff;--muted:#a6b6d1;--line:#33415a;--blue:#8eafff}}
@@ -10,10 +10,10 @@
 main{max-width:800px;margin:48px auto;padding:0 24px 48px}header{display:flex;gap:20px;align-items:center;margin-bottom:28px}img{width:72px;height:72px}h1{margin:0;font-size:30px}p{margin:8px 0;color:var(--muted)}section{padding:22px 26px;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:var(--card)}h2{margin:0 0 12px;font-size:18px}code{padding:3px 6px;background:var(--bg);border-radius:4px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}.agent{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.agent svg{display:none}.nm{font-weight:600}.st{color:var(--muted)}footer{color:var(--muted);font-size:13px}a{color:var(--blue)}
 </style>
 <main>
-<header><img src="data:image/png;base64,{{ICON}}" alt="iChrome"><div><h1>iChrome <small>v{{VERSION}}</small></h1><p>让 AI 在你的 Chrome 中工作，沿用已有登录状态。</p></div></header>
-<section><h2>1. 本地端配置</h2>{{AGENT_ROWS}}<p>{{AGENT_FOOT}}</p><p>MCP 服务名为 <code>ichrome</code>。配置完成后重启你的 AI 客户端。</p></section>
-<section><h2>2. 加载浏览器插件</h2><ol><li>在 Chrome 地址栏输入 <code>chrome://extensions</code>。</li><li>打开右上角「开发者模式」。</li><li>点击「加载已解压的扩展程序」，选择下面的目录。</li></ol><pre><code>{{EXT_PATH}}</code></pre><p>扩展 ID：<code>{{EXT_ID}}</code></p><p>这是本地定制版，尚未上架应用商店。将 iChrome 固定到工具栏，点击图标即可查看侧边栏。</p></section>
-<section><h2>3. 验证连接</h2><p>在项目目录的终端运行 <code>npm run doctor</code>，确认「Chrome 扩展在线」。在 AI 客户端中说：</p><pre><code>用 ichrome 打开 example.com，读取页面标题。</code></pre><p>扩展显示在线会话、受控页面和操作时间线。包含 {{SITE_COUNT}} 份内置站点经验。</p></section>
+<header><img src="data:image/png;base64,{{ICON}}" alt="MoClaw"><div><h1>MoClaw <small>v{{VERSION}}</small></h1><p>让 AI 在你的 Chrome 中工作，沿用已有登录状态。</p></div></header>
+<section><h2>1. 本地端配置</h2>{{AGENT_ROWS}}<p>{{AGENT_FOOT}}</p><p>MCP 服务名为 <code>moclaw</code>。配置完成后重启你的 AI 客户端。</p></section>
+<section><h2>2. 加载浏览器插件</h2><ol><li>在 Chrome 地址栏输入 <code>chrome://extensions</code>。</li><li>打开右上角「开发者模式」。</li><li>点击「加载已解压的扩展程序」，选择下面的目录。</li></ol><pre><code>{{EXT_PATH}}</code></pre><p>扩展 ID：<code>{{EXT_ID}}</code></p><p>这是本地定制版，尚未上架应用商店。将 MoClaw 固定到工具栏，点击图标即可查看侧边栏。</p></section>
+<section><h2>3. 验证连接</h2><p>在项目目录的终端运行 <code>npm run doctor</code>，确认「Chrome 扩展在线」。在 AI 客户端中说：</p><pre><code>用 moclaw 打开 example.com，读取页面标题。</code></pre><p>扩展显示在线会话、受控页面和操作时间线。包含 {{SITE_COUNT}} 份内置站点经验。</p></section>
 <section><h2>使用边界</h2><p>插件复用你的登录身份。支付确认、验证码和扫码需要你在浏览器中完成。删除、发布等操作没有统一确认弹窗。页面内容会返回给 AI 客户端，请按该客户端的数据政策使用。</p></section>
 <footer>基于 <a href="https://github.com/alchaincyf/huashu-chrome">huashu-chrome</a>（MIT）定制，保留原作者版权声明。更新代码后，在扩展管理页点击「重新加载」。</footer>
 </main>

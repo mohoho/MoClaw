@@ -1,4 +1,4 @@
-// Code-drawn iChrome browser/cursor mark; no remote assets or build dependencies.
+// Code-drawn MoClaw browser/cursor mark; no remote assets or build dependencies.
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -54,4 +54,4 @@ function png(size) {
 for (const size of [16, 48, 128]) fs.writeFileSync(`${root}/extension/icons/icon${size}.png`, png(size));
 const markPath = `${root}/extension/mark.js`;
 fs.writeFileSync(markPath, fs.readFileSync(markPath, 'utf8').replace(/const AVATAR_B64 = '[^']*';/, `const AVATAR_B64 = '${png(64).toString('base64')}';`));
-console.log('Generated iChrome icons and embedded page mark.');
+console.log('Generated MoClaw icons and embedded page mark.');
