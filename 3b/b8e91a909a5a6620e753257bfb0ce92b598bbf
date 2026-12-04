@@ -1,0 +1,24 @@
+extension/mark.js
+  s_77a3d4837b0bc2::t_25754737f2cab9 68-70
+  s_77a3d4837b0bc2::t_1a8b763f334fe9 49
+README.md
+  s_77a3d4837b0bc2::t_ec11bee222264a 78
+scripts/create-icons.mjs
+  s_77a3d4837b0bc2::t_ec11bee222264a 1,21-32,34-61,63-66,70-84,86-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "3bb8e91a909a5a6620e753257bfb0ce92b598bbf",
+  "prompts": {},
+  "sessions": {
+    "s_77a3d4837b0bc2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24039-02fc-7a01-ab77-10f9d80afa29",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "qmruan <qmruan@trip.com>"
+    }
+  }
+}
